@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="auth-wrapper" style="flex-direction: column; text-align: center; position: relative; height: auto; min-height: 100vh; overflow-y: auto;">
+    <div style="margin-top: 4rem; margin-bottom: 4rem; display: flex; flex-direction: column; align-items: center;">
+        <img src="{{ url_for('static', filename='img/app_logo.png') }}" alt="Logo" style="width: 120px; height: 120px; margin-bottom: 2rem; border-radius: 50%; box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);">
+        <h1 style="font-size: 3.5rem; font-weight: 900; letter-spacing: -0.05em; margin-bottom: 1.5rem; max-width: 800px; line-height: 1.1;">
+            The Intelligence Layer for Your <span style="background: linear-gradient(to right, var(--primary-light), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Self-Mastery</span>
+        </h1>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">
+            Track goals, manage tasks, and get honest, data-driven feedback on your performance. Stop guessing, start growing.
+        </p>
+        <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem; min-width: 200px;">Start Your Journey</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem; min-width: 200px;">Login to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="stats-grid" style="max-width: 1000px; width: 100%;">
+        <div class="card" style="padding: 2rem;">
+            <i class="fas fa-brain" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h3 style="margin-bottom: 0.5rem;">AI Insight</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Honest feedback that doesn't sugarcoat your progress.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+            <i class="fas fa-bullseye" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+            <h3 style="margin-bottom: 0.5rem;">Goal Tracking</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Visual progress bars and deadline management.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+            <i class="fas fa-fire" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+            <h3 style="margin-bottom: 0.5rem;">Daily Streaks</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Build consistency with streak-based motivation.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

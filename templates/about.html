@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header">
+    <div>
+        <h1>Philosophy of Growth</h1>
+        <p>Understanding the architecture behind Self Improver.</p>
+    </div>
+</div>
+
+<div class="card" style="max-width: 900px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <i class="fas fa-bolt" style="font-size: 4rem; color: var(--primary); margin-bottom: 2rem;"></i>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em;">Master Your Output</h2>
+        <p style="color: var(--text-secondary); font-size: 1.25rem; max-width: 600px; margin: 1rem auto;">
+            Self Improver is not just a tracker; it's a mirror. It uses data to reflect your discipline back to you.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem;">
+        <div>
+            <h3 style="margin-bottom: 1rem; color: var(--primary-light);"><i class="fas fa-microchip" style="margin-right: 0.5rem;"></i> Intelligence Layer</h3>
+            <p style="color: var(--text-secondary); line-height: 1.6;">
+                Our algorithms analyze your task completion rates and daily ratings to generate a Focus Score. This score represents your current momentum and operational efficiency.
+            </p>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 1rem; color: var(--secondary);"><i class="fas fa-mountain" style="margin-right: 0.5rem;"></i> Strategic Alignment</h3>
+            <p style="color: var(--text-secondary); line-height: 1.6;">
+                Every task you perform should ideally be linked to a larger strategic goal. By maintaining this connection, you ensure that your daily effort contributes to your long-term vision.
+            </p>
+        </div>
+    </div>
+
+    <div style="background: rgba(255, 255, 255, 0.02); padding: 3rem; border-radius: 2rem; border: 1px solid var(--glass-border); text-align: center;">
+        <h3 style="margin-bottom: 1rem;">Honest Reality Check</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            The application provides "Honest Reality" feedback. If you're falling behind, it will tell you. Growth only happens when you face the truth about your performance.
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Return to Command Center</a>
+    </div>
+</div>
+{% endblock %}

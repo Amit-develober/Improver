@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header">
+    <div style="margin-bottom: 1rem;">
+        <h1>Strategic Goals</h1>
+        <p>Define your vision, execute relentlessly.</p>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('addGoalModal').style.display='flex'" style="padding: 0.75rem 2rem;">
+        <i class="fas fa-plus"></i> Set New Goal
+    </button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 2rem;">
+    {% if goals %}
+        {% for item in goals %}
+        <div class="card" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                <h2 class="card-title">{{ item.obj.title }}</h2>
+                <div class="badge badge-primary">{{ item.stats.days_remaining }} Days Left</div>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--text-secondary);">
+                    <span>Progress</span>
+                    <span style="font-weight: 700;">{{ item.stats.progress_percentage }}%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: {{ item.stats.progress_percentage }}%"></div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Started</div>
+                    <div style="font-weight: 600;">{{ item.obj.start_date.strftime('%b %d, %Y') }}</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Deadline</div>
+                    <div style="font-weight: 600;">{{ item.obj.deadline.strftime('%b %d, %Y') }}</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 5rem 2rem;">
+            <i class="fas fa-mountain" style="font-size: 5rem; color: var(--text-muted); opacity: 0.1; margin-bottom: 2rem;"></i>
+            <h2>No active goals found</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">"A goal without a plan is just a wish."</p>
+            <button class="btn btn-primary" onclick="document.getElementById('addGoalModal').style.display='flex'">Set Your First Goal</button>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Add Goal Modal -->
+<div class="modal-overlay" id="addGoalModal" style="display: none;">
+    <div class="modal-card" style="text-align: left; padding: 3rem;">
+        <h2 style="margin-bottom: 2rem;">Define Strategic Goal</h2>
+        <form method="POST" action="{{ url_for('goals') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="form-group">
+                <label for="title">Goal Title</label>
+                <input type="text" name="title" id="title" placeholder="e.g. Master Python Web Development" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" name="start_date" id="start_date" value="{{ today_str }}" min="{{ today_str }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="deadline">Target Deadline</label>
+                <input type="date" name="deadline" id="deadline" min="{{ today_str }}" required>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Establish Goal</button>
+                <button type="button" class="btn btn-outline" style="flex: 1;" onclick="document.getElementById('addGoalModal').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

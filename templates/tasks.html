@@ -1,0 +1,111 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header">
+    <div style="margin-bottom: 1rem;">
+        <h1>Daily Missions</h1>
+        <p>Execution is the bridge to success.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="document.getElementById('addTaskModal').style.display='flex'" style="padding: 0.75rem 2rem;">
+            <i class="fas fa-plus"></i> New Mission
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">{{ view_date.strftime('%B %d, %Y') }}</h2>
+        <span class="badge badge-primary">{{ tasks|length }} Tasks</span>
+    </div>
+
+    {% if tasks %}
+        <div class="task-list">
+            {% for task in tasks %}
+            <div class="task-item {{ 'completed' if task.is_completed else '' }}" id="task-{{ task.id }}">
+                <div class="checkbox-custom" onclick="toggleTask({{ task.id }})">
+                    {% if task.is_completed %}
+                        <i class="fas fa-check" style="font-size: 0.8rem; color: white;"></i>
+                    {% endif %}
+                </div>
+                <div style="flex: 1;">
+                    <div class="task-text" style="font-weight: 600;">{{ task.task_name }}</div>
+                    {% if task.goal %}
+                        <div style="font-size: 0.75rem; color: var(--primary-light); font-weight: 700; text-transform: uppercase;">
+                            <i class="fas fa-mountain" style="margin-right: 0.3rem;"></i> {{ task.goal.title }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 4rem 2rem;">
+            <i class="fas fa-clipboard-list" style="font-size: 4rem; color: var(--text-muted); opacity: 0.2; margin-bottom: 1.5rem;"></i>
+            <h3>No missions scheduled</h3>
+            <p style="color: var(--text-secondary);">Plan your day to maximize efficiency.</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Add Task Modal -->
+<div class="modal-overlay" id="addTaskModal" style="display: none;">
+    <div class="modal-card" style="text-align: left; padding: 3rem;">
+        <h2 style="margin-bottom: 2rem;">New Mission</h2>
+        <form method="POST" action="{{ url_for('tasks') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="form-group">
+                <label for="task_name">What needs to be done?</label>
+                <input type="text" name="task_name" id="task_name" placeholder="e.g. Morning Workout" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="goal_id">Link to Goal (Optional)</label>
+                <select name="goal_id" id="goal_id">
+                    <option value="">No specific goal</option>
+                    {% for goal in goals %}
+                        <option value="{{ goal.id }}">{{ goal.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="date">Execution Date</label>
+                <input type="date" name="date" id="date" value="{{ view_date.isoformat() }}" min="{{ today_str }}">
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Create Task</button>
+                <button type="button" class="btn btn-outline" style="flex: 1;" onclick="document.getElementById('addTaskModal').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleTask(taskId) {
+    fetch(`/toggle-task/${taskId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('input[name="csrf_token"]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const item = document.getElementById(`task-${taskId}`);
+            const checkbox = item.querySelector('.checkbox-custom');
+            
+            if (data.is_completed) {
+                item.classList.add('completed');
+                checkbox.innerHTML = '<i class="fas fa-check" style="font-size: 0.8rem; color: white;"></i>';
+            } else {
+                item.classList.remove('completed');
+                checkbox.innerHTML = '';
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Improver | Master Your Potential</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <header class="mobile-top-header">
+        <div class="logo" style="display: flex !important; margin-bottom: 0 !important; font-size: 1.25rem;">
+            <i class="fas fa-bolt"></i>
+            <span>IMPROVER</span>
+        </div>
+        <button class="hamburger" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="sidebar" id="mobileNav">
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <span>IMPROVER</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li>
+                <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('goals') }}" class="{{ 'active' if request.endpoint == 'goals' }}">
+                    <i class="fas fa-mountain"></i>
+                    <span>My Goals</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('tasks') }}" class="{{ 'active' if request.endpoint == 'tasks' }}">
+                    <i class="fas fa-check-double"></i>
+                    <span>Tasks</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('ratings') }}" class="{{ 'active' if request.endpoint == 'ratings' }}">
+                    <i class="fas fa-star"></i>
+                    <span>Performance</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <main class="{{ 'main-content' if current_user.is_authenticated else '' }}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">
+                            <i class="fas fa-info-circle"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Auto-hide flash messages
+        setTimeout(() => {
+            const flashes = document.querySelectorAll('.flash');
+            flashes.forEach(f => f.style.display = 'none');
+        }, 4000);
+    </script>
+</body>
+</html>
